@@ -1,0 +1,33 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local TARGET_HEALTH = 100000000
+
+local function applyHealth(character)
+    local humanoid = character:WaitForChild("Humanoid")
+
+    humanoid.MaxHealth = TARGET_HEALTH
+    humanoid.Health = TARGET_HEALTH
+end
+
+-- Apply on spawn
+player.CharacterAdded:Connect(applyHealth)
+
+-- Apply if character already exists
+if player.Character then
+    applyHealth(player.Character)
+end
+
+-- Force it every second
+task.spawn(function()
+    while true do
+        task.wait(1)
+        if player.Character then
+            local humanoid = player.Character:FindFirstChild("Humanoid")
+            if humanoid then
+                humanoid.MaxHealth = TARGET_HEALTH
+                humanoid.Health = TARGET_HEALTH
+            end
+        end
+    end
+end)
